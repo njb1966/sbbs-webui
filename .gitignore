@@ -1,0 +1,28 @@
+# Secrets
+.env
+sbbs/ctrl/api_config.ini
+
+# Synchronet source repo & build artifacts
+sbbs/repo/
+
+# Synchronet runtime data
+sbbs/data/
+sbbs/temp/
+sbbs/node*/
+sbbs/exec/
+sbbs/text/
+sbbs/fido/
+sbbs/mods/
+
+# Synchronet sensitive ctrl files
+sbbs/ctrl/cryptlib.key
+sbbs/ctrl/*.tab
+
+# PHP frontend runtime data
+web/data/
+
+# OS/IDE
+.DS_Store
+*.swp
+*.swo
+.claude/

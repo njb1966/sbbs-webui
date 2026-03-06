@@ -1,0 +1,44 @@
+# Synchronet BBS systemd service file (DigiLog BBS)
+#
+# Installation:
+#   1. Copy this file to /etc/systemd/system/sbbs.service
+#   2. Edit the file and set SBBSCTRL, User, Group, and ExecStart
+#      to match your installation paths and user account
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl enable sbbs
+#   5. sudo systemctl start sbbs
+#
+# Customization (per-install):
+#   - SBBSCTRL: absolute path to your sbbs/ctrl directory
+#   - User/Group: the OS user that runs Synchronet (do NOT use root)
+#   - ExecStart: absolute path to the sbbs binary
+#
+# Tips:
+#   - Status:    systemctl status sbbs
+#   - Logs:      journalctl -u sbbs
+#   - Live logs: journalctl -f -u sbbs
+#   - Reload:    systemctl reload sbbs
+
+[Unit]
+Description=Synchronet BBS
+Documentation=http://wiki.synchro.net/
+After=syslog.target network-online.target
+
+[Service]
+Type=forking
+NotifyAccess=all
+
+# --- Set these for your installation ---
+Environment=SBBSCTRL=/path/to/sbbs/ctrl
+User=sbbs
+Group=sbbs
+ExecStart=/path/to/sbbs/exec/sbbs d
+# ----------------------------------------
+
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=30
+LimitNOFILE=10000
+
+[Install]
+WantedBy=multi-user.target
